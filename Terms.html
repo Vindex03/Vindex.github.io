@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vindex — Términos de Servicio & Política de Privacidad</title>
+  <!-- Google Fonts: moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#98a0b3; --accent:#007ffc; --accent-2:#1e75cc; --glass: rgba(255,255,255,0.04);
+      --maxw:1100px; --radius:16px; --radius-pill:9999px;
+      --shadow-1: 0 10px 40px rgba(2,6,23,0.65);
+      --shadow-2: 0 6px 30px rgba(2,6,23,0.6);
+      --ring: 0 0 0 3px rgba(50, 141, 226, 0.404);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    html,body{height:100%}
+    body{font-family:"Plus Jakarta Sans", Inter, system-ui, Segoe UI, Roboto, Helvetica, Arial; margin:0; background:radial-gradient(1200px 600px at 10% -10%, rgba(79,70,229,0.25), transparent 45%), linear-gradient(180deg,#071022 0%, #071827 60%); color:#e6eef8; -webkit-font-smoothing:antialiased}
+    .container{max-width:var(--maxw); margin:36px auto; padding:28px}
+
+    header{display:flex;align-items:center;gap:18px;margin-bottom:20px}
+    .logo{width:76px;height:76px;border-radius:20px;background:conic-gradient(from 0deg, var(--accent), var(--accent-2), var(--accent)); display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:24px;box-shadow:var(--shadow-2); position:relative; isolation:isolate;}
+    .logo::after{content:""; position:absolute; inset:2px; border-radius:18px; background:linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02)); filter:blur(0.2px)}
+    .logo:hover{animation:spinHue 8s linear infinite}
+    @keyframes spinHue{from{filter:hue-rotate(0)} to{filter:hue-rotate(360deg)}}
+
+    h1{font-size:22px;margin:0; letter-spacing:0.2px}
+    p.lead{margin:0;color:var(--muted)}
+
+    .layout{display:grid;grid-template-columns:280px 1fr;gap:22px}
+    nav.card{background:linear-gradient(180deg,var(--card),rgba(11,18,32,0.6));border-radius:var(--radius);padding:14px;box-shadow:var(--shadow-2); position:sticky; top:22px; height:max-content}
+    nav h3{margin:0 0 10px 0;font-size:13px;color:var(--muted)}
+    .toc{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px; position:relative}
+    .toc a{position:relative; display:block;padding:10px 12px;border-radius:12px;color:#d7e2fb;text-decoration:none;font-size:14px; transition:transform .2s ease, background .2s ease}
+    .toc a:hover{transform:translateX(2px)}
+    .toc a.active, .toc a:focus-visible{background:var(--glass);color:white;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.06), var(--ring); outline:none}
+    .toc a.active::before{content:""; position:absolute; left:-6px; top:50%; translate:0 -50%; width:4px; height:70%; border-radius:2px; background:linear-gradient(180deg,var(--accent), var(--accent-2))}
+
+    main.card{position:relative; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:24px; border-radius:var(--radius); box-shadow:var(--shadow-1); min-height:60vh; overflow:hidden}
+    main.card::before{content:""; position:absolute; inset:-1px; border-radius:inherit; padding:1px; background:linear-gradient(120deg, rgba(124,58,237,0.4), rgba(79,70,229,0.2), transparent 50%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events:none}
+
+    .meta{display:flex;gap:12px;align-items:center;margin:10px 0 8px 0; color:var(--muted)}
+
+    .section{margin-bottom:22px}
+    .section h2{margin:10px 0 8px 0;font-size:20px}
+    .section p{color:var(--muted);line-height:1.65}
+
+    article{padding:14px 12px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015)); transition:transform .25s ease, box-shadow .25s ease, background .25s ease; opacity:0; transform:translateY(10px);}
+    article:hover{transform:translateY(-2px); box-shadow:0 10px 30px rgba(2,6,23,0.35)}
+    .reveal{opacity:0; transform:translateY(10px)}
+    .show{opacity:1; transform:translateY(0); transition:opacity .5s ease, transform .5s ease}
+
+    .split{display:flex;gap:18px; flex-wrap:wrap}
+
+    .btn{--bg:transparent; --txt:var(--muted); display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:var(--radius-pill);background:var(--bg);border:1px solid rgba(255,255,255,0.06);cursor:pointer;color:var(--txt);font-weight:700; letter-spacing:0.2px; position:relative; overflow:hidden; transition:transform .18s ease, box-shadow .25s ease, background .25s ease, color .25s ease}
+    .btn:hover{transform:translateY(-1px); box-shadow:0 10px 24px rgba(0,0,0,0.35)}
+    .btn:active{transform:translateY(0)}
+    .btn:focus-visible{outline:none; box-shadow:var(--ring)}
+    .btn.primary{--bg:linear-gradient(90deg,var(--accent),var(--accent-2)); --txt:#fff; border:none}
+    .btn .ripple{position:absolute; border-radius:50%; transform:translate(-50%,-50%); pointer-events:none; width:10px; height:10px; background:rgba(255,255,255,0.35); animation:ripple .6s ease forwards}
+    @keyframes ripple{to{opacity:0; transform:translate(-50%,-50%) scale(16)}}
+
+    /* FAB (botón redondo flotante) */
+    .fab{position:fixed; right:22px; bottom:22px; width:56px; height:56px; border-radius:50%; display:grid; place-items:center; border:none; cursor:pointer; background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:white; box-shadow:0 18px 40px rgba(79,70,229,0.35); transform:translateY(120%); transition:transform .3s ease}
+    .fab.show{transform:translateY(0)}
+
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+
+    /* responsive */
+    @media (max-width:900px){
+      .layout{grid-template-columns:1fr}
+      .toc{flex-direction:row;overflow:auto}
+      .toc a{white-space:nowrap}
+      nav.card{top:0}
+    }
+
+    /* Motion-safe */
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none !important; transition:none !important}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="reveal">
+      <div class="logo">Vx</div>
+      <div>
+        <h1>Vindex — Términos de Servicio & Política de Privacidad</h1>
+        <p class="lead">Términos de Servicio & Política de Privacidad</p>
+      </div>
+    </header>
+
+    <div class="layout">
+      <nav class="card reveal" aria-label="Índice">
+        <h3>Índice rápido</h3>
+        <ul class="toc" id="toc">
+          <li><a href="#terms" class="active">Términos de Servicio</a></li>
+          <li><a href="#privacy">Política de Privacidad</a></li>
+        </ul>
+        <div style="margin-top:12px;font-size:13px;color:var(--muted)">Última actualización: <strong id="updated">[fecha]</strong></div>
+      </nav>
+
+      <main class="card" id="main">
+        <!-- TÉRMINOS -->
+        <section id="terms" class="section">
+          <h2 class="reveal">Términos de Servicio — Vindex</h2>
+          <p class="meta">Última actualización: <strong>03/09/2025</strong> · Versión: 1.0</p>
+
+          <!-- Ejemplo de artículos (puedes conservar/pegar tus 30 secciones aquí) -->
+          <article>
+            <h3>1. Introducción</h3>
+            <p>Estos Términos de Servicio regulan el acceso y uso de <strong>Vindex</strong>. Al invitar, habilitar o utilizar el Bot en Discord, usted acepta quedar sujeto a estos Términos en su totalidad. Lea con atención; su uso constituye una aceptación vinculante.</p>
+          </article>
+
+          <article>
+            <h3>2. Definiciones</h3>
+            <p>En este documento, los términos con inicial mayúscula poseen los significados siguientes: "Usuario" designa a cualquier persona que interactúe con el Bot; "Equipo" al o los desarrolladores responsables; "Datos" a la información recolectada para la operación del servicio; "Servidor" al espacio de Discord donde el Bot opera.</p>
+          </article>
+
+          <article>
+            <h3>3. Aceptación de los Términos</h3>
+            <p>El uso continuado del Bot implica la aceptación plena y sin reservas de estos Términos. Si no está de acuerdo, deberá abstenerse de usar el Bot y eliminarlo de cualquier servidor donde tenga permisos.</p>
+          </article>
+
+          <article>
+            <h3>4. Elegibilidad</h3>
+            <p>El servicio está dirigido a usuarios mayores de 13 años, en conformidad con las políticas de Discord. Si un menor utiliza el Bot sin permiso, el administrador del servidor y el tutor legal del menor son responsables del cumplimiento de la ley aplicable.</p>
+          </article>
+
+          <article>
+            <h3>5. Cumplimiento con Discord</h3>
+            <p>Todos los Usuarios deben cumplir simultáneamente con las Condiciones de Discord y las Normas de la Comunidad. No se tolerará el uso del Bot para evadir sanciones o facilitar conductas contrarias a dichas políticas.</p>
+          </article>
+
+          <article>
+            <h3>6. Descripción del Servicio</h3>
+            <p>El Bot ofrece comandos y funcionalidades como entretenimiento, moderación, economía virtual y estadísticas. El alcance de funciones podrá cambiar con el tiempo; el Equipo no garantiza la continuidad de características específicas indefinidamente.</p>
+          </article>
+
+          <article>
+            <h3>7. Licencia de Uso</h3>
+            <p>Se concede una licencia personal, limitada, no exclusiva y revocable para usar las funciones del Bot en Discord. El código fuente, los assets y la marca siguen siendo propiedad del Equipo, salvo que se indique lo contrario por escrito.</p>
+          </article>
+
+          <article>
+            <h3>8. Restricciones de Uso</h3>
+            <p>Queda prohibido: descompilar, reproducir, modificar, distribuir, o utilizar el Bot con fines ilícitos; ejecutar ataques de denegación de servicio; explotar vulnerabilidades o interferir con la experiencia de otros usuarios.</p>
+          </article>
+
+          <article>
+            <h3>9. Derechos de Propiedad Intelectual</h3>
+            <p>El Equipo conserva todos los derechos sobre el código, marcas, imágenes y documentación. Cualquier uso fuera de la licencia otorgada requerirá permiso expreso y por escrito.</p>
+          </article>
+
+          <article>
+            <h3>10. Responsabilidades del Usuario</h3>
+            <p>Los administradores de servidores y usuarios son responsables del uso que den al Bot, incluyendo la configuración de permisos, comandos y la moderación de contenido generado en su servidor.</p>
+          </article>
+
+          <article>
+            <h3>11. Registro y Configuración</h3>
+            <p>Algunas funciones requieren configuración administrativa (roles, canales, prefijos). El Equipo no puede garantizar soporte inmediato para configuraciones complejas, pero proveerá guías y documentación cuando sea posible.</p>
+          </article>
+
+          <article>
+            <h3>12. Privacidad y Datos Personales</h3>
+            <p>El Bot recopila datos mínimos necesarios para operar (IDs, comandos, registros). La política completa de tratamiento de datos está disponible en la sección de Política de Privacidad adjunta.</p>
+          </article>
+
+          <article>
+            <h3>13. Seguridad de la Cuenta</h3>
+            <p>La seguridad de la cuenta de Discord es responsabilidad del Usuario. El Equipo no se responsabiliza por accesos no autorizados derivados de negligencia del Usuario (passwords, 2FA, tokens expuestos).</p>
+          </article>
+
+          <article>
+            <h3>14. Disponibilidad del Servicio</h3>
+            <p>El Bot se ofrece según la capacidad del Equipo y de terceros proveedores. No garantizamos disponibilidad ininterrumpida ni tiempo de actividad específico; las interrupciones pueden producirse por mantenimiento, actualizaciones o fallos de la infraestructura.</p>
+          </article>
+
+          <article>
+            <h3>15. Limitaciones Técnicas</h3>
+            <p>El rendimiento depende de la API de Discord, proveedores de hosting y terceros. Cambios en esos servicios pueden afectar la funcionalidad; el Equipo intentará adaptar el Bot, pero no puede garantizar compatibilidad eterna.</p>
+          </article>
+
+          <article>
+            <h3>16. Modificaciones y Actualizaciones</h3>
+            <p>El Equipo puede modificar características, monetización o políticas. Las actualizaciones se aplicarán automáticamente; el Usuario acepta que no se requiere un aviso individual salvo cambios contractuales relevantes que se notifiquen en la página oficial.</p>
+          </article>
+
+          <article>
+            <h3>17. Integraciones con Terceros</h3>
+            <p>El Bot puede integrarse con APIs externas. Cada integración está sujeta a las políticas de los proveedores externos; el Equipo no se responsabiliza por la conducta o decisiones de dichos proveedores.</p>
+          </article>
+
+          <article>
+            <h3>18. Uso Comercial y Publicidad</h3>
+            <p>El uso del Bot para fines comerciales (venta de servicios, monetización directa) requiere autorización escrita. El Equipo puede mostrar anuncios o mensajes promocionales dentro de funcionalidades gratuitas.</p>
+          </article>
+
+          <article>
+            <h3>19. Comunicaciones Oficiales</h3>
+            <p>Las notificaciones importantes se publicarán en el servidor de soporte y en la dirección de correo registrada por el Equipo. El Usuario acepta recibir comunicaciones relevantes sobre el servicio y su seguridad.</p>
+          </article>
+
+          <article>
+            <h3>20. Mantenimiento y Soporte</h3>
+            <p>El soporte es ofrecido según la capacidad del Equipo; pueden existir canales oficiales para reportar fallos y solicitar asistencia. El Bot puede entrar en mantenimiento programado, que será comunicado con antelación cuando sea posible.</p>
+          </article>
+
+          <article>
+            <h3>21. Errores, Bugs y Reportes</h3>
+            <p>Reportar vulnerabilidades de forma responsable está incentivado. La explotación maliciosa de errores puede resultar en sanciones y en la notificación a autoridades competentes cuando proceda.</p>
+          </article>
+
+          <article>
+            <h3>22. Suspensión y Terminación</h3>
+            <p>El Equipo puede revocar el acceso al Bot a usuarios o servidores que infrinjan estos Términos o las normas de Discord. La terminación puede incluir la preservación temporal de logs para investigación.</p>
+          </article>
+
+          <article>
+            <h3>23. Conservación de Datos</h3>
+            <p>Los Datos se conservarán mientras sean necesarios para la prestación del servicio y para cumplir obligaciones legales. El Usuario puede solicitar la eliminación de sus datos conforme a la política de privacidad.</p>
+          </article>
+
+          <article>
+            <h3>24. Jurisdicción y Ley Aplicable</h3>
+            <p>Estos Términos se rigen por las leyes del país donde reside el Equipo. En caso de conflicto, las partes buscarán resolución amistosa antes de recurrir a tribunales o arbitraje, salvo disposición legal en contrario.</p>
+          </article>
+
+          <article>
+            <h3>25. Resolución de Disputas</h3>
+            <p>Las disputas se intentarán resolver mediante negociación. Si no se alcanza acuerdo, se podrá recurrir a arbitraje vinculante o a los tribunales competentes conforme a la jurisdicción indicada.</p>
+          </article>
+
+          <article>
+            <h3>26. Limitación de Responsabilidad</h3>
+            <p>En la máxima medida permitida por la ley, el Equipo no será responsable por daños indirectos, lucro cesante, pérdida de datos o cualquier perjuicio derivado del uso del Bot.</p>
+          </article>
+
+          <article>
+            <h3>27. Indemnización</h3>
+            <p>El Usuario indemnizará y eximirá al Equipo frente a reclamaciones, daños y costos derivados de su uso indebido del Bot, incluyendo violaciones a estos Términos.</p>
+          </article>
+
+          <article>
+            <h3>28. Fuerza Mayor</h3>
+            <p>El Equipo no será responsable por retrasos o incumplimientos causados por eventos fuera de su control razonable (desastres naturales, fallas de proveedores, actos gubernamentales, etc.).</p>
+          </article>
+
+          <article>
+            <h3>29. Cambios en los Términos</h3>
+            <p>Estos Términos pueden ser actualizados. La versión vigente estará disponible en esta página; se recomienda revisar periódicamente las modificaciones.</p>
+          </article>
+
+          <article>
+            <h3>30. Contacto</h3>
+            <p>Para dudas y solicitudes: <br>Correo: <strong>frailynww@gmail.com</strong><br>Servidor soporte: <strong>https://discord.gg/pYzxE7XRCG</strong></p>
+          </article>
+        </section>
+
+
+        <!-- POLÍTICA -->
+        <section id="privacy" class="section" style="margin-top:22px">
+          <h2 class="reveal">Política de Privacidad — Vindex</h2>
+          <p class="meta">Última actualización: <strong>03/09/2025</strong> · Versión: 1.0</p>
+          <article>
+            <h3>1. Introducción</h3>
+            <p>Esta Política de Privacidad explica cómo <strong>Vindex</strong> recopila, utiliza, almacena y protege la información de los Usuarios. Su privacidad importa; por eso describimos con claridad nuestros procesos.</p>
+          </article>
+
+          <article>
+            <h3>2. Definiciones</h3>
+            <p>"Datos personales" son aquellos que identifican a una persona; "Datos técnicos" incluyen IDs y metadatos; "Tratamiento" se refiere a cualquier operación realizada sobre los Datos.</p>
+          </article>
+
+          <article>
+            <h3>3. Principios de Privacidad</h3>
+            <p>Nuestro manejo de datos sigue principios de legalidad, transparencia, minimización, seguridad y responsabilidad. Solo tratamos los datos estrictamente necesarios.</p>
+          </article>
+
+          <article>
+            <h3>4. Alcance de la Política</h3>
+            <p>Aplica a todo Usuario que interactúe con el Bot en Discord, así como a administradores y colaboradores que gestionen servidores donde el Bot opera.</p>
+          </article>
+
+          <article>
+            <h3>5. Información que Recopilamos</h3>
+            <p>Recopilamos: IDs de Discord (usuario/servidor/canal), mensajes que invoquen comandos, configuraciones de servidor y métricas de uso. No recopilamos datos sensibles salvo que estén explícitamente proporcionados y con consentimiento.</p>
+          </article>
+
+          <article>
+            <h3>6. Datos Técnicos y de Conexión</h3>
+            <p>Para seguridad y diagnóstico podemos registrar metadatos (timestamps, endpoints, códigos de error). Estos logs ayudan a depurar fallos y prevenir abusos.</p>
+          </article>
+
+          <article>
+            <h3>7. Datos de Interacción</h3>
+            <p>Comandos y respuestas se almacenan temporalmente para ofrecer funciones como historial, moderación y preferencias. El almacenamiento se limita al necesario para la funcionalidad.</p>
+          </article>
+
+          <article>
+            <h3>8. Datos de Servidores y Comunidades</h3>
+            <p>Guardamos configuraciones específicas por servidor (canales asignados, prefijos, roles). Esta información facilita la correcta operación del Bot en cada comunidad.</p>
+          </article>
+
+          <article>
+            <h3>9. Finalidad del Tratamiento de Datos</h3>
+            <p>Usamos los datos para ejecutar comandos, personalizar experiencia, mejorar el servicio, investigar incidentes de seguridad y cumplir obligaciones legales.</p>
+          </article>
+
+          <article>
+            <h3>10. Base Legal del Tratamiento</h3>
+            <p>La base legal incluye el consentimiento del Usuario, el interés legítimo para operar el servicio y el cumplimiento de obligaciones legales aplicables.</p>
+          </article>
+
+          <article>
+            <h3>11. Almacenamiento de Datos</h3>
+            <p>Los Datos se alojan en servidores seguros proporcionados por terceros confiables. Implementamos controles de acceso y cifrado cuando aplica.</p>
+          </article>
+
+          <article>
+            <h3>12. Conservación y Eliminación</h3>
+            <p>Conservamos Datos mientras el Bot esté activo y por periodos adicionales necesarios para seguridad o cumplimiento legal. Los usuarios pueden solicitar eliminación conforme a la sección de derechos.</p>
+          </article>
+
+          <article>
+            <h3>13. Seguridad de la Información</h3>
+            <p>Adoptamos medidas técnicas y organizativas (cifrado de backups, acceso por roles, registros de auditoría) para proteger la confidencialidad e integridad de los Datos.</p>
+          </article>
+
+          <article>
+            <h3>14. Limitaciones de Seguridad</h3>
+            <p>Aunque protegemos la información, ningún sistema es infalible. En caso de brecha, notificaremos según la normativa aplicable y evaluaremos medidas de contención.</p>
+          </article>
+
+          <article>
+            <h3>15. Compartición de Datos con Terceros</h3>
+            <p>No compartimos Datos personales con terceros para fines comerciales. Podemos compartir información cuando sea exigido por ley, para defensa legal o para prevenir fraudes.</p>
+          </article>
+
+          <article>
+            <h3>16. Proveedores de Servicios Externos</h3>
+            <p>Usamos proveedores para hosting, backups y análisis. Seleccionamos socios confiables y firmamos acuerdos para limitar el uso de Datos conforme a esta Política.</p>
+          </article>
+
+          <article>
+            <h3>17. Transferencias Internacionales</h3>
+            <p>Si los Datos se transfieren fuera de la jurisdicción local, aplicaremos medidas contractuales y técnicas para garantizar un nivel adecuado de protección.</p>
+          </article>
+
+          <article>
+            <h3>18. Transparencia y Reportes</h3>
+            <p>Podemos publicar reportes agregados sobre uso y desempeño. Estos reportes no permitirán identificar a usuarios individuales.</p>
+          </article>
+
+          <article>
+            <h3>19. Derechos del Usuario</h3>
+            <p>Los Usuarios tienen derechos de acceso, rectificación, supresión, limitación del tratamiento y portabilidad según la normativa aplicable. Para ejercerlos, deben contactar al Equipo.</p>
+          </article>
+
+          <article>
+            <h3>20. Ejercicio de Derechos</h3>
+            <p>Para solicitar acciones sobre sus Datos, escriba a <strong>tu-email@ejemplo.com</strong>. Respondemos en los plazos legales pertinentes y pediremos verificación razonable de identidad.</p>
+          </article>
+
+          <article>
+            <h3>21. Restricciones para Menores</h3>
+            <p>El Bot no está dirigido a menores de 13 años. Si detectamos uso por un menor, adoptaremos medidas para eliminar sus Datos cuando sea posible.</p>
+          </article>
+
+          <article>
+            <h3>22. Cookies y Tecnologías Similares</h3>
+            <p>El Bot en sí no utiliza cookies, pero los sitios web asociados (p. ej. panel web) podrían emplearlas; consulte la política del sitio web respectivo.</p>
+          </article>
+
+          <article>
+            <h3>23. Estadísticas y Análisis</h3>
+            <p>Los Datos agregados se usan para métricas internas y mejora de funcionalidades. Estos conjuntos no contienen información que identifique directamente a un Usuario.</p>
+          </article>
+
+          <article>
+            <h3>24. Publicidad y Comunicaciones</h3>
+            <p>No vendemos listas de usuarios ni enviamos spam. Las comunicaciones administrativas pueden incluir actualizaciones del servicio, seguridad y avisos legales.</p>
+          </article>
+
+          <article>
+            <h3>25. Integración con APIs de Discord</h3>
+            <p>El Bot opera mediante la API de Discord y respeta sus políticas. Discord puede disponer datos bajo sus propios términos y políticas.</p>
+          </article>
+
+          <article>
+            <h3>26. Cambios en la Política</h3>
+            <p>Actualizamos esta Política cuando sea necesario. Publicaremos la fecha de última modificación; el uso continuado implica aceptación de cambios.</p>
+          </article>
+
+          <article>
+            <h3>27. Retiro del Consentimiento</h3>
+            <p>Puede retirar el consentimiento para el tratamiento de sus Datos eliminando el Bot de su servidor o contactando al Equipo para solicitudes específicas.</p>
+          </article>
+
+          <article>
+            <h3>28. Conservación Histórica y Logs</h3>
+            <p>Conservamos logs técnicos para seguridad y diagnóstico por un periodo razonable. Estos registros pueden incluir comandos ejecutados y timestamps.</p>
+          </article>
+
+          <article>
+            <h3>29. Responsabilidades del Usuario sobre Datos</h3>
+            <p>Los administradores del servidor deben tener cuidado con la información que publican y comparten con el Bot, evitando subir Datos sensibles sin consentimiento explícito.</p>
+          </article>
+
+          <article>
+            <h3>30. Contacto</h3>
+            <p>Para dudas y solicitudes: <br>Correo: <strong>frailynww@gmail.com</strong><br>Servidor soporte: <strong>https://discord.gg/pYzxE7XRCG</strong></p>
+          </article>
+        </section>
+
+          <footer class="reveal">
+            <p>Generado para <strong>Vindex</strong>. Modifica los campos entre corchetes antes de publicar.</p>
+          </footer>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- FAB back-to-top redondo -->
+  <button class="fab" id="fab" aria-label="Volver arriba" title="Volver arriba" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+  <script>
+    // Intersección para revelado progresivo
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+    }, {threshold: 0.08});
+    document.querySelectorAll('.reveal, article').forEach(el=> io.observe(el));
+
+    // TOC: active + scroll suave + sync con secciones
+    const tocLinks = document.querySelectorAll('#toc a');
+    const sections = Array.from(tocLinks).map(a => document.querySelector(a.getAttribute('href')));
+
+    tocLinks.forEach(a=>{a.addEventListener('click', e=>{
+      tocLinks.forEach(x=>x.classList.remove('active'));
+      a.classList.add('active');
+    })});
+
+    const so = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          const id = '#' + entry.target.id;
+          tocLinks.forEach(a=> a.classList.toggle('active', a.getAttribute('href')===id));
+        }
+      })
+    }, {rootMargin: '-45% 0px -50% 0px', threshold: 0});
+    sections.forEach(s => s && so.observe(s));
+
+    // Ripple en botones redondos
+    function addRipple(e){
+      const btn = e.currentTarget;
+      const r = document.createElement('span');
+      r.className = 'ripple';
+      const rect = btn.getBoundingClientRect();
+      r.style.left = (e.clientX - rect.left) + 'px';
+      r.style.top  = (e.clientY - rect.top)  + 'px';
+      btn.appendChild(r);
+      setTimeout(()=> r.remove(), 600);
+    }
+    document.querySelectorAll('.btn, .fab').forEach(b=> b.addEventListener('click', addRipple));
+
+
+    // Set updated date
+    document.getElementById('updated').textContent = new Date().toLocaleDateString('es-ES');
+
+    // FAB aparición al hacer scroll
+    const fab = document.getElementById('fab');
+    window.addEventListener('scroll', () => {
+      const show = window.scrollY > 380;
+      fab.classList.toggle('show', show);
+    });
+  </script>
+</body>
+</html>
