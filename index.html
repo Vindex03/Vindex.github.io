@@ -15,11 +15,22 @@
       --shadow-1: 0 10px 40px rgba(2,6,23,0.65);
       --shadow-2: 0 6px 30px rgba(2,6,23,0.6);
       --ring: 0 0 0 3px rgba(50, 141, 226, 0.404);
+      --text-primary: #e6eef8;
+      --success: #10b981;
+      --error: #ef4444;
     }
-    *{box-sizing:border-box}
+    *{box-sizing:border-box; margin:0; padding:0}
     html{scroll-behavior:smooth}
     html,body{height:100%}
-    body{font-family:"Plus Jakarta Sans", Inter, system-ui, Segoe UI, Roboto, Helvetica, Arial; margin:0; background:radial-gradient(1200px 600px at 10% -10%, rgba(79,70,229,0.25), transparent 45%), linear-gradient(180deg,#071022 0%, #071827 60%); color:#e6eef8; -webkit-font-smoothing:antialiased}
+    body{
+      font-family:"Plus Jakarta Sans", Inter, system-ui, Segoe UI, Roboto, Helvetica, Arial; 
+      margin:0; 
+      background:radial-gradient(1200px 600px at 10% -10%, rgba(12, 146, 223, 0.384), transparent 45%), 
+                linear-gradient(180deg,#071022 0%, #071827 60%); 
+      color:var(--text-primary); 
+      -webkit-font-smoothing:antialiased;
+      line-height: 1.6;
+    }
     .container{max-width:var(--maxw); margin:36px auto; padding:28px}
 
     header{display:flex;align-items:center;gap:18px;margin-bottom:20px}
@@ -32,10 +43,10 @@
     p.lead{margin:0;color:var(--muted)}
 
     .layout{display:grid;grid-template-columns:280px 1fr;gap:22px}
-    nav.card{background:linear-gradient(180deg,var(--card),rgba(11,18,32,0.6));border-radius:var(--radius);padding:14px;box-shadow:var(--shadow-2); position:sticky; top:22px; height:max-content}
+    nav.card{background:linear-gradient(180deg,var(--card),rgba(11,18,32,0.6));border-radius:var(--radius);padding:14px;box-shadow:var(--shadow-2); position:sticky; top:22px; height:max-content; max-height: 90vh; overflow-y: auto;}
     nav h3{margin:0 0 10px 0;font-size:13px;color:var(--muted)}
     .toc{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px; position:relative}
-    .toc a{position:relative; display:block;padding:10px 12px;border-radius:12px;color:#d7e2fb;text-decoration:none;font-size:14px; transition:transform .2s ease, background .2s ease}
+    .toc a{position:relative; display:flex; align-items:center; gap: 8px; padding:10px 12px;border-radius:12px;color:#d7e2fb;text-decoration:none;font-size:14px; transition:transform .2s ease, background .2s ease}
     .toc a:hover{transform:translateX(2px)}
     .toc a.active, .toc a:focus-visible{background:var(--glass);color:white;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.06), var(--ring); outline:none}
     .toc a.active::before{content:""; position:absolute; left:-6px; top:50%; translate:0 -50%; width:4px; height:70%; border-radius:2px; background:linear-gradient(180deg,var(--accent), var(--accent-2))}
@@ -43,13 +54,13 @@
     main.card{position:relative; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:24px; border-radius:var(--radius); box-shadow:var(--shadow-1); min-height:60vh; overflow:hidden}
     main.card::before{content:""; position:absolute; inset:-1px; border-radius:inherit; padding:1px; background:linear-gradient(120deg, rgba(124,58,237,0.4), rgba(79,70,229,0.2), transparent 50%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events:none}
 
-    .meta{display:flex;gap:12px;align-items:center;margin:10px 0 8px 0; color:var(--muted)}
+    .meta{display:flex;gap:12px;align-items:center;margin:10px 0 8px 0; color:var(--muted); flex-wrap: wrap;}
 
     .section{margin-bottom:22px}
     .section h2{margin:10px 0 8px 0;font-size:20px}
     .section p{color:var(--muted);line-height:1.65}
 
-    article{padding:14px 12px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015)); transition:transform .25s ease, box-shadow .25s ease, background .25s ease; opacity:0; transform:translateY(10px);}
+    article{padding:14px 12px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015)); transition:transform .25s ease, box-shadow .25s ease, background .25s ease; opacity:0; transform:translateY(10px); margin-bottom: 12px;}
     article:hover{transform:translateY(-2px); box-shadow:0 10px 30px rgba(2,6,23,0.35)}
     .reveal{opacity:0; transform:translateY(10px)}
     .show{opacity:1; transform:translateY(0); transition:opacity .5s ease, transform .5s ease}
@@ -61,30 +72,312 @@
     .btn:active{transform:translateY(0)}
     .btn:focus-visible{outline:none; box-shadow:var(--ring)}
     .btn.primary{--bg:linear-gradient(90deg,var(--accent),var(--accent-2)); --txt:#fff; border:none}
+    .btn.success{--bg:var(--success); --txt:#fff; border:none}
+    .btn.error{--bg:var(--error); --txt:#fff; border:none}
     .btn .ripple{position:absolute; border-radius:50%; transform:translate(-50%,-50%); pointer-events:none; width:10px; height:10px; background:rgba(255,255,255,0.35); animation:ripple .6s ease forwards}
     @keyframes ripple{to{opacity:0; transform:translate(-50%,-50%) scale(16)}}
 
+    /* Progress bar */
+    .progress-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: transparent;
+      z-index: 1000;
+    }
+    
+    .progress-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
     /* FAB (botón redondo flotante) */
-    .fab{position:fixed; right:22px; bottom:22px; width:56px; height:56px; border-radius:50%; display:grid; place-items:center; border:none; cursor:pointer; background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:white; box-shadow:0 18px 40px rgba(79,70,229,0.35); transform:translateY(120%); transition:transform .3s ease}
+    .fab{position:fixed; right:22px; bottom:22px; width:56px; height:56px; border-radius:50%; display:grid; place-items:center; border:none; cursor:pointer; background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:white; box-shadow:0 18px 40px rgba(70, 192, 229, 0.438); transform:translateY(120%); transition:transform .3s ease; z-index: 999;}
     .fab.show{transform:translateY(0)}
 
-    footer{margin-top:18px;color:var(--muted);font-size:13px}
+    footer{margin-top:18px;color:var(--muted);font-size:13px; padding: 16px; text-align: center;}
 
+    /* Search box */
+    .search-container {
+      margin-bottom: 16px;
+      position: relative;
+    }
+    
+    .search-box {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--glass);
+      border: 1px solid rgba(255,255,255,0.06);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+    
+    .search-box:focus {
+      outline: none;
+      box-shadow: var(--ring);
+      border-color: var(--accent);
+    }
+    
+    .search-box::placeholder {
+      color: var(--muted);
+    }
+    
+    .search-results {
+      margin-top: 12px;
+      padding: 8px;
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow-2);
+      display: none;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    
+    .search-result-item {
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    
+    .search-result-item:hover {
+      background: var(--glass);
+    }
+    
+    .highlight {
+      background-color: rgba(0, 127, 252, 0.2);
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+    
+    /* Print styles */
+    @media print {
+      .fab, nav, .progress-container, .theme-toggle, .cookie-consent {
+        display: none !important;
+      }
+      
+      body {
+        background: white !important;
+        color: black !important;
+      }
+      
+      .container {
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+      }
+      
+      .card {
+        box-shadow: none !important;
+        background: transparent !important;
+      }
+      
+      main.card::before {
+        display: none;
+      }
+    }
+    
+    /* Dark mode toggle */
+    .theme-toggle {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--glass);
+      border: 1px solid rgba(255,255,255,0.06);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+    
+    .theme-toggle:hover {
+      transform: rotate(30deg);
+    }
+
+    /* Cookie consent banner */
+    .cookie-consent {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 600px;
+      background: var(--card);
+      padding: 16px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-1);
+      z-index: 1000;
+      display: none;
+    }
+    
+    .cookie-consent.show {
+      display: block;
+      animation: slideUp 0.5s ease;
+    }
+    
+    @keyframes slideUp {
+      from { transform: translate(-50%, 100%); opacity: 0; }
+      to { transform: translate(-50%, 0); opacity: 1; }
+    }
+    
+    .cookie-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    
+    /* Terms acceptance */
+    .terms-acceptance {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    
+    /* Feedback section */
+    .feedback-section {
+      margin-top: 16px;
+      padding: 16px;
+      background: var(--glass);
+      border-radius: var(--radius);
+    }
+    
     /* responsive */
     @media (max-width:900px){
+      .container {
+        padding: 16px;
+        margin: 20px auto;
+      }
+      
       .layout{grid-template-columns:1fr}
-      .toc{flex-direction:row;overflow:auto}
+      .toc{flex-direction:row;overflow:auto; padding-bottom: 8px;}
       .toc a{white-space:nowrap}
-      nav.card{top:0}
+      nav.card{top:0; position: relative; max-height: none;}
+      
+      header {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+      }
+      
+      .cookie-consent {
+        width: 95%;
+        bottom: 10px;
+      }
+      
+      .cookie-actions {
+        flex-direction: column;
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+      
+      .toc a span.text {
+        display: none;
+      }
+      
+      .toc a {
+        padding: 8px;
+        justify-content: center;
+      }
     }
 
     /* Motion-safe */
     @media (prefers-reduced-motion: reduce){
       *{animation:none !important; transition:none !important}
+      html { scroll-behavior: auto; }
+    }
+    
+    /* Accessibility improvements */
+    @media (prefers-contrast: high) {
+      :root {
+        --muted: #cccccc;
+        --text-primary: #ffffff;
+      }
+      
+      article {
+        border: 1px solid rgba(255,255,255,0.1);
+      }
+    }
+    
+    /* Focus improvements for accessibility */
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    
+    /* Light theme */
+    body.light-theme {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --muted: #64748b;
+      --text-primary: #1e293b;
+      --glass: rgba(0, 0, 0, 0.04);
+      background: radial-gradient(1200px 600px at 10% -10%, rgba(12, 146, 223, 0.2), transparent 45%), 
+                linear-gradient(180deg, #e2e8f0 0%, #f1f5f9 60%);
+    }
+    
+    body.light-theme main.card::before {
+      background: linear-gradient(120deg, rgba(124,58,237,0.2), rgba(79,70,229,0.1), transparent 50%);
+    }
+    
+    /* Icon styles */
+    .icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
     }
   </style>
 </head>
 <body>
+  <!-- Progress bar -->
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Theme toggle -->
+  <button class="theme-toggle" aria-label="Cambiar modo claro/oscuro" title="Cambiar tema">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 2V4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 20V22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4.93 4.93L6.34 6.34" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M17.66 17.66L19.07 19.07" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M2 12H4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M20 12H22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M6.34 17.66L4.93 19.07" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M19.07 4.93L17.66 6.34" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <!-- Cookie consent -->
+  <div class="cookie-consent" id="cookieConsent">
+    <p>Utilizamos cookies para mejorar tu experiencia. Al utilizar nuestro sitio, aceptas nuestras <a href="#privacy" style="color: var(--accent);">políticas de privacidad</a>.</p>
+    <div class="cookie-actions">
+      <button class="btn success" id="acceptCookies">Aceptar</button>
+      <button class="btn error" id="rejectCookies">Rechazar</button>
+      <button class="btn" id="customizeCookies">Personalizar</button>
+    </div>
+  </div>
+
   <div class="container">
     <header class="reveal">
       <div class="logo">Vx</div>
@@ -97,11 +390,43 @@
     <div class="layout">
       <nav class="card reveal" aria-label="Índice">
         <h3>Índice rápido</h3>
+        
+        <!-- Search box -->
+        <div class="search-container">
+          <input type="text" id="searchInput" class="search-box" placeholder="Buscar en el documento..." aria-label="Buscar en el documento">
+          <div id="searchResults" class="search-results"></div>
+        </div>
+        
         <ul class="toc" id="toc">
-          <li><a href="#terms" class="active">Términos de Servicio</a></li>
-          <li><a href="#privacy">Política de Privacidad</a></li>
+          <li><a href="#terms" class="active">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 2V8H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M16 13H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M16 17H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 9H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="text">Términos de Servicio</span>
+          </a></li>
+          <li><a href="#privacy">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 22C12 22 4 18 4 12V6L12 2L20 6V12C20 18 12 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 14C13.6569 14 15 12.6569 15 11C15 9.34315 13.6569 8 12 8C10.3431 8 9 9.34315 9 11C9 12.6569 10.3431 14 12 14Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="text">Política de Privacidad</span>
+          </a></li>
         </ul>
         <div style="margin-top:12px;font-size:13px;color:var(--muted)">Última actualización: <strong id="updated">[fecha]</strong></div>
+        
+        <!-- Print button -->
+        <button onclick="window.print()" class="btn" style="margin-top: 16px; width: 100%; justify-content: center;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 9V2H18V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6 18H4C2.89543 18 2 17.1046 2 16V11C2 9.89543 2.89543 9 4 9H20C21.1046 9 22 9.89543 22 11V16C22 17.1046 21.1046 18 20 18H18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 14H6V22H18V14Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Imprimir documento
+        </button>
       </nav>
 
       <main class="card" id="main">
@@ -109,6 +434,18 @@
         <section id="terms" class="section">
           <h2 class="reveal">Términos de Servicio — Vindex</h2>
           <p class="meta">Última actualización: <strong>03/09/2025</strong> · Versión: 1.0</p>
+          
+          <!-- Resumen ejecutivo -->
+          <article class="summary">
+            <h3>Resumen ejecutivo</h3>
+            <p>Estos términos regulan tu uso de Vindex. Al utilizar nuestro bot, aceptas cumplir con estas condiciones. Te recomendamos leer los términos completos, pero aquí hay algunos puntos clave:</p>
+            <ul style="color: var(--muted); padding-left: 20px; margin-top: 8px;">
+              <li>Debes tener al menos 13 años para usar Vindex</li>
+              <li>Eres responsable del uso que le des al bot en tu servidor</li>
+              <li>Nos reservamos el derecho de modificar estos términos</li>
+              <li>Puedes contactarnos en frailynww@gmail.com</li>
+            </ul>
+          </article>
 
           <!-- Ejemplo de artículos (puedes conservar/pegar tus 30 secciones aquí) -->
           <article>
@@ -260,13 +597,23 @@
             <h3>30. Contacto</h3>
             <p>Para dudas y solicitudes: <br>Correo: <strong>frailynww@gmail.com</strong><br>Servidor soporte: <strong>https://discord.gg/pYzxE7XRCG</strong></p>
           </article>
-        </section>
-
 
         <!-- POLÍTICA -->
         <section id="privacy" class="section" style="margin-top:22px">
           <h2 class="reveal">Política de Privacidad — Vindex</h2>
           <p class="meta">Última actualización: <strong>03/09/2025</strong> · Versión: 1.0</p>
+          
+          <!-- Resumen ejecutivo -->
+          <article class="summary">
+            <h3>Resumen ejecutivo</h3>
+            <p>Respetamos tu privacidad. Esta política explica qué datos recopilamos y cómo los utilizamos. Aquí hay algunos puntos clave:</p>
+            <ul style="color: var(--muted); padding-left: 20px; margin-top: 8px;">
+              <li>Recopilamos IDs de Discord y datos necesarios para el funcionamiento del bot</li>
+              <li>No vendemos ni compartimos tus datos con terceros con fines comerciales</li>
+              <li>Puedes solicitar la eliminación de tus datos contactándonos</li>
+              <li>Utilizamos medidas de seguridad para proteger tu información</li>
+            </ul>
+          </article>
           <article>
             <h3>1. Introducción</h3>
             <p>Esta Política de Privacidad explica cómo <strong>Vindex</strong> recopila, utiliza, almacena y protege la información de los Usuarios. Su privacidad importa; por eso describimos con claridad nuestros procesos.</p>
@@ -364,7 +711,7 @@
 
           <article>
             <h3>20. Ejercicio de Derechos</h3>
-            <p>Para solicitar acciones sobre sus Datos, escriba a <strong>tu-email@ejemplo.com</strong>. Respondemos en los plazos legales pertinentes y pediremos verificación razonable de identidad.</p>
+            <p>Para solicitar acciones sobre sus Datos, escriba a <strong>frailynww@gmail.com</strong>. Respondemos en los plazos legales pertinentes y pediremos verificación razonable de identidad.</p>
           </article>
 
           <article>
@@ -418,10 +765,10 @@
           </article>
         </section>
 
-          <footer class="reveal">
-            <p>Generado para <strong>Vindex</strong>. Modifica los campos entre corchetes antes de publicar.</p>
-          </footer>
-        </section>
+        <footer class="reveal">
+          <p>Generado para <strong>Vindex</strong>. Modifica los campos entre corchetes antes de publicar.</p>
+          <p style="margin-top: 8px;">¿Has encontrado lo que buscabas? <button class="btn" style="padding: 4px 8px; font-size: 13px;" onclick="scrollToFeedback()">Dejar feedback</button></p>
+        </footer>
       </main>
     </div>
   </div>
@@ -441,8 +788,16 @@
     const sections = Array.from(tocLinks).map(a => document.querySelector(a.getAttribute('href')));
 
     tocLinks.forEach(a=>{a.addEventListener('click', e=>{
-      tocLinks.forEach(x=>x.classList.remove('active'));
-      a.classList.add('active');
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({behavior: 'smooth'});
+        // Actualizar URL
+        history.pushState(null, null, a.getAttribute('href'));
+        
+        tocLinks.forEach(x=>x.classList.remove('active'));
+        a.classList.add('active');
+      }
     })});
 
     const so = new IntersectionObserver(entries => {
@@ -450,6 +805,11 @@
         if(entry.isIntersecting){
           const id = '#' + entry.target.id;
           tocLinks.forEach(a=> a.classList.toggle('active', a.getAttribute('href')===id));
+          
+          // Actualizar URL sin hacer scroll
+          if (history.replaceState) {
+            history.replaceState(null, null, id);
+          }
         }
       })
     }, {rootMargin: '-45% 0px -50% 0px', threshold: 0});
@@ -468,7 +828,6 @@
     }
     document.querySelectorAll('.btn, .fab').forEach(b=> b.addEventListener('click', addRipple));
 
-
     // Set updated date
     document.getElementById('updated').textContent = new Date().toLocaleDateString('es-ES');
 
@@ -477,7 +836,242 @@
     window.addEventListener('scroll', () => {
       const show = window.scrollY > 380;
       fab.classList.toggle('show', show);
+      
+      // Actualizar barra de progreso
+      const winHeight = window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      const scrolled = window.scrollY;
+      const progress = (scrolled / (docHeight - winHeight)) * 100;
+      document.getElementById('progressBar').style.width = progress + '%';
     });
+    
+    // Funcionalidad de búsqueda
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+    
+    searchInput.addEventListener('input', function() {
+      const searchTerm = this.value.toLowerCase().trim();
+      
+      if (searchTerm.length < 2) {
+        searchResults.style.display = 'none';
+        return;
+      }
+      
+      // Buscar en los artículos
+      const articles = document.querySelectorAll('article');
+      let results = [];
+      
+      articles.forEach(article => {
+        const text = article.textContent.toLowerCase();
+        const title = article.querySelector('h3')?.textContent || '';
+        
+        if (text.includes(searchTerm)) {
+          // Encontrar la posición del término
+          const index = text.indexOf(searchTerm);
+          const start = Math.max(0, index - 20);
+          const end = Math.min(text.length, index + searchTerm.length + 80);
+          const excerpt = '...' + text.substring(start, end) + '...';
+          
+          // Resaltar el término en el extracto
+          const highlightedExcerpt = excerpt.replace(
+            new RegExp(searchTerm, 'gi'), 
+            match => `<span class="highlight">${match}</span>`
+          );
+          
+          results.push({
+            title: title,
+            excerpt: highlightedExcerpt,
+            element: article
+          });
+        }
+      });
+      
+      // Mostrar resultados
+      if (results.length > 0) {
+        searchResults.innerHTML = results.map(result => `
+          <div class="search-result-item" data-id="${result.element.id || ''}">
+            <strong>${result.title}</strong>
+            <div style="font-size: 13px; margin-top: 4px;">${result.excerpt}</div>
+          </div>
+        `).join('');
+        
+        searchResults.style.display = 'block';
+        
+        // Añadir evento a los resultados
+        document.querySelectorAll('.search-result-item').forEach(item => {
+          item.addEventListener('click', function() {
+            const targetElement = this.getAttribute('data-id') ? 
+              document.getElementById(this.getAttribute('data-id')) : 
+              this.closest('article');
+              
+            if (targetElement) {
+              targetElement.scrollIntoView({behavior: 'smooth'});
+              targetElement.style.animation = 'none';
+              setTimeout(() => {
+                targetElement.style.animation = 'pulse 1s';
+                targetElement.style.backgroundColor = 'rgba(0, 127, 252, 0.1)';
+                setTimeout(() => {
+                  targetElement.style.backgroundColor = '';
+                }, 2000);
+              }, 10);
+              searchResults.style.display = 'none';
+              searchInput.value = '';
+            }
+          });
+        });
+      } else {
+        searchResults.innerHTML = '<div style="padding: 10px; text-align: center;">No se encontraron resultados</div>';
+        searchResults.style.display = 'block';
+      }
+    });
+    
+    // Cerrar resultados al hacer clic fuera
+    document.addEventListener('click', function(e) {
+      if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+        searchResults.style.display = 'none';
+      }
+    });
+    
+    // Toggle de tema claro/oscuro
+    const themeToggle = document.querySelector('.theme-toggle');
+    themeToggle.addEventListener('click', function() {
+      document.body.classList.toggle('light-theme');
+      
+      // Guardar preferencia
+      const isLight = document.body.classList.contains('light-theme');
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    });
+    
+    // Mostrar banner de cookies después de un retraso
+    setTimeout(() => {
+      if (!localStorage.getItem('cookiesAccepted')) {
+        document.getElementById('cookieConsent').classList.add('show');
+      }
+    }, 2000);
+    
+    // Manejar cookies
+    document.getElementById('acceptCookies')?.addEventListener('click', function() {
+      localStorage.setItem('cookiesAccepted', 'true');
+      document.getElementById('cookieConsent').classList.remove('show');
+    });
+    
+    document.getElementById('rejectCookies')?.addEventListener('click', function() {
+      localStorage.setItem('cookiesAccepted', 'false');
+      document.getElementById('cookieConsent').classList.remove('show');
+    });
+    
+    document.getElementById('customizeCookies')?.addEventListener('click', function() {
+      alert('Opciones de personalización de cookies. Aquí puedes implementar un modal más complejo para diferentes tipos de cookies.');
+    });
+    
+// Función para feedback
+function scrollToFeedback() {
+    const feedbackSection = document.querySelector('.feedback-section');
+    if (!feedbackSection) {
+        // Crear sección de feedback si no existe
+        const section = document.createElement('div');
+        section.className = 'feedback-section';
+        section.innerHTML = `
+            <h3>Envíanos tu feedback</h3>
+            <p>¿Hay algo que podamos mejorar en estos términos? Nos encantaría escuchar tus comentarios.</p>
+            <textarea id="feedbackText" placeholder="Escribe tu comentario aquí..." style="width: 100%; min-height: 100px; margin-top: 10px; padding: 10px; border-radius: 8px; background: var(--glass); border: 1px solid rgba(255,255,255,0.06); color: var(--text-primary);"></textarea>
+            <button id="submitFeedback" class="btn" style="margin-top: 10px;">Enviar feedback</button>
+            <div id="feedbackMessage" style="margin-top: 10px; display: none; padding: 10px; border-radius: 8px;"></div>
+        `;
+        document.querySelector('footer').before(section);
+        
+        // Añadir funcionalidad al botón
+        document.getElementById('submitFeedback').addEventListener('click', submitFeedback);
+        
+        section.scrollIntoView({behavior: 'smooth'});
+        
+        // Enfocar el área de texto
+        setTimeout(() => {
+            document.getElementById('feedbackText').focus();
+        }, 500);
+    } else {
+        feedbackSection.scrollIntoView({behavior: 'smooth'});
+    }
+}
+
+// Función para enviar feedback
+function submitFeedback() {
+    const feedbackText = document.getElementById('feedbackText').value.trim();
+    const feedbackButton = document.getElementById('submitFeedback');
+    const messageDiv = document.getElementById('feedbackMessage');
+    
+    if (!feedbackText) {
+        showFeedbackMessage('Por favor, escribe tu comentario antes de enviar.', 'error');
+        return;
+    }
+    
+    // Deshabilitar botón durante el envío
+    feedbackButton.disabled = true;
+    feedbackButton.textContent = 'Enviando...';
+    
+    // Simular envío (en un caso real, aquí harías una petición a tu backend)
+    setTimeout(() => {
+        // Aquí iría la lógica real de envío a tu servidor
+        // Por ahora, solo simulamos un envío exitoso
+        console.log('Feedback enviado:', feedbackText);
+        
+        // Mostrar mensaje de éxito
+        showFeedbackMessage('¡Gracias por tu feedback! Tu comentario ha sido enviado correctamente.', 'success');
+        
+        // Limpiar textarea
+        document.getElementById('feedbackText').value = '';
+        
+        // Restaurar botón
+        feedbackButton.disabled = false;
+        feedbackButton.textContent = 'Enviar feedback';
+        
+        // Ocultar mensaje después de 5 segundos
+        setTimeout(() => {
+            messageDiv.style.display = 'none';
+        }, 5000);
+    }, 1500);
+}
+
+// Función para mostrar mensajes de feedback
+function showFeedbackMessage(message, type) {
+    const messageDiv = document.getElementById('feedbackMessage');
+    messageDiv.textContent = message;
+    messageDiv.style.display = 'block';
+    
+    // Estilos según el tipo de mensaje
+    if (type === 'success') {
+        messageDiv.style.backgroundColor = 'rgba(16, 185, 129, 0.2)';
+        messageDiv.style.border = '1px solid rgba(16, 185, 129, 0.5)';
+        messageDiv.style.color = 'var(--success)';
+    } else {
+        messageDiv.style.backgroundColor = 'rgba(239, 68, 68, 0.2)';
+        messageDiv.style.border = '1px solid rgba(239, 68, 68, 0.5)';
+        messageDiv.style.color = 'var(--error)';
+    }
+}
+
+// Añadir también la funcionalidad de tecla Enter para enviar
+document.addEventListener('click', function(e) {
+    if (e.target && e.target.id === 'feedbackText') {
+        e.target.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter' && event.ctrlKey) {
+                event.preventDefault();
+                submitFeedback();
+            }
+        });
+    }
+});
+    
+    // Añadir estilos para animación de pulso
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(0, 127, 252, 0.4); }
+        70% { box-shadow: 0 0 0 10px rgba(0, 127, 252, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(0, 127, 252, 0); }
+      }
+    `;
+    document.head.appendChild(style);
   </script>
 </body>
 </html>
